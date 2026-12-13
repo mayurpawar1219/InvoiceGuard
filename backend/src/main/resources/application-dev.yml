@@ -1,0 +1,8 @@
+spring:
+  jpa:
+    show-sql: false
+
+logging:
+  level:
+    com.invoiceguard: DEBUG
+    org.hibernate.SQL: WARN

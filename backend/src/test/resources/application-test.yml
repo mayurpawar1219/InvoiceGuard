@@ -1,0 +1,22 @@
+spring:
+  datasource:
+    url: jdbc:h2:mem:invoiceguard_test;MODE=MySQL;DB_CLOSE_DELAY=-1
+    driver-class-name: org.h2.Driver
+    username: sa
+    password:
+  jpa:
+    hibernate:
+      ddl-auto: none
+  flyway:
+    enabled: false
+  ai:
+    google:
+      genai:
+        api-key: ${TEST_GEMINI_API_KEY:}
+
+invoiceguard:
+  storage:
+    root-dir: ${java.io.tmpdir}/invoiceguard-test-storage
+    max-file-size: 10MB
+  cors:
+    allowed-origins: http://localhost:5173

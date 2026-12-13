@@ -1,0 +1,22 @@
+# Build & IDE
+backend/target/
+frontend/dist/
+node_modules/
+.idea/
+*.iml
+.vscode/
+*.swp
+
+# Environment & Local Secrets
+.env
+.env.local
+.env.*.local
+
+# Local Uploaded Invoice Storage & Logs
+storage/
+logs/
+*.log
+
+# OS Files
+.DS_Store
+Thumbs.db

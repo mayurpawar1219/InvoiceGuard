@@ -1,0 +1,13 @@
+package com.invoiceguard.enums;
+
+public enum VerificationStatus {
+    PENDING_EXTRACTION,
+    EXTRACTED,
+    EXTRACTION_FAILED,
+    VALID,
+    VALIDATION_FAILED,
+    CONFIRMED_DUPLICATE,
+    POTENTIAL_DUPLICATE,
+    UNCERTAIN_EXTRACTION,
+    MISSING_INFORMATION
+}
