@@ -101,6 +101,8 @@ Open `http://localhost:5173`. The Vite development server proxies `/api` request
 - [Phase 11 Code Optimization & Security Review](docs/PHASE_11_SECURITY_REVIEW.md)
 - [Automated Full-Stack E2E Test Report](docs/AUTOMATED_E2E_TEST_REPORT.md)
 - [Five-Invoice Automated Browser Test Report](docs/FIVE_INVOICE_AUTOMATED_TEST_REPORT.md) *(includes Chrome UI screenshots in `docs/screenshots/`)*
+- [Five-Invoice Verification Log](docs/VERIFICATION_LOG.md)
+- [AI Usage Disclosure](docs/AI_USAGE_DISCLOSURE.md)
 
 ---
 
