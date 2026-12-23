@@ -84,4 +84,44 @@ class PdfTextExtractionServiceTest {
                 .isInstanceOf(InvalidFileException.class)
                 .hasFieldOrPropertyWithValue("errorCode", "PDF_PAGE_LIMIT_EXCEEDED");
     }
+
+    @Test
+    void capturesPageCountAndTruncatesPreservingHeadAndTailWhenOverLimit() throws Exception {
+        PdfTextExtractionService smallLimitService = new PdfTextExtractionService(
+                new ExtractionProperties(45, 220, 40, new BigDecimal("0.75"), 4, 16)
+        );
+        byte[] twoPagePdf;
+        try (PDDocument doc = new PDDocument(); ByteArrayOutputStream out = new ByteArrayOutputStream()) {
+            PDPage page1 = new PDPage();
+            doc.addPage(page1);
+            try (PDPageContentStream cs = new PDPageContentStream(doc, page1)) {
+                cs.beginText();
+                cs.setFont(new PDType1Font(Standard14Fonts.FontName.HELVETICA), 11);
+                cs.newLineAtOffset(50, 700);
+                cs.showText("HEAD_MARKER Supplier: Civic Works Ltd " + "X".repeat(180));
+                cs.endText();
+            }
+            PDPage page2 = new PDPage();
+            doc.addPage(page2);
+            try (PDPageContentStream cs = new PDPageContentStream(doc, page2)) {
+                cs.beginText();
+                cs.setFont(new PDType1Font(Standard14Fonts.FontName.HELVETICA), 11);
+                cs.newLineAtOffset(50, 700);
+                cs.showText("TAIL_MARKER Grand Total: 999.00 GBP");
+                cs.endText();
+            }
+            doc.save(out);
+            twoPagePdf = out.toByteArray();
+        }
+
+        PdfTextExtractionService.DocumentExtractionInput input = smallLimitService.prepareInput(twoPagePdf, "application/pdf");
+
+        assertThat(input.textMode()).isTrue();
+        assertThat(input.pageCount()).isEqualTo(2);
+        assertThat(input.truncated()).isTrue();
+        assertThat(input.extractedText()).contains("HEAD_MARKER");
+        assertThat(input.extractedText()).contains("TAIL_MARKER");
+        assertThat(input.extractedText()).contains("DOCUMENT TEXT TRUNCATED");
+        assertThat(input.extractedCharCount()).isEqualTo(input.extractedText().length());
+    }
 }
